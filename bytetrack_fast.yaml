@@ -1,0 +1,22 @@
+# Custom ByteTrack settings tuned for fast-moving vehicles / occasional
+# missed detections (e.g. from motion blur).
+#
+# track_buffer: how many frames a track is kept alive after detection stops
+#   before its ID is abandoned. Default is 30; raised here so a car that
+#   drops out of detection for a second or two (a blurry frame, brief
+#   occlusion) keeps its original ID instead of being re-registered as a
+#   "new" vehicle when it reappears -- which would otherwise corrupt the
+#   stop/violation logic (the new ID has no memory of having already
+#   stopped).
+# match_thresh: how lenient the frame-to-frame association is. Raised from
+#   the 0.8 default so a vehicle that moved a large distance between two
+#   processed frames (large displacement = fast vehicle, or slow effective
+#   processing FPS) is still matched to its existing track instead of
+#   spawning a new ID.
+tracker_type: bytetrack
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.25
+track_buffer: 90
+match_thresh: 0.9
+fuse_score: True
